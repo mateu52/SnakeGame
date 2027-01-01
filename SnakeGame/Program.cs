@@ -24,7 +24,6 @@ class Program
 
         string movement = "RIGHT";
 
-        List<int> telje = new List<int>();
 
         int score = 0;
 
@@ -130,11 +129,10 @@ class Program
 
             Console.Write("H");
 
-            for (int i = 0; i < telje.Count(); i++)
+            for (int i = 2; i < teljePositie.Count(); i+=2)
 
             {
-
-                Console.SetCursorPosition(telje[i], telje[i + 1]);
+                Console.SetCursorPosition(teljePositie[i], teljePositie[i + 1]);
 
                 Console.Write("■");
 
@@ -160,38 +158,32 @@ class Program
 
 
 
-            ConsoleKeyInfo info = Console.ReadKey();
+
 
             //Game Logic
 
-            switch (info.Key)
+            string poprzedni = movement;
 
+            while (Console.KeyAvailable)
             {
-
-                case ConsoleKey.UpArrow:
-
-                    movement = "UP";
-
-                    break;
-
-                case ConsoleKey.DownArrow:
-
-                    movement = "DOWN";
-
-                    break;
-
-                case ConsoleKey.LeftArrow:
-
-                    movement = "LEFT";
-
-                    break;
-
-                case ConsoleKey.RightArrow:
-
-                    movement = "RIGHT";
-
-                    break;
-
+                switch (Console.ReadKey(true).Key)
+                {
+                    case ConsoleKey.UpArrow when poprzedni != "DOWN":
+                        movement = "UP";
+                        break;
+                    case ConsoleKey.DownArrow when poprzedni != "UP":
+                        movement = "DOWN";
+                        break;
+                    case ConsoleKey.LeftArrow when poprzedni != "RIGHT":
+                        movement = "LEFT";
+                        break;
+                    case ConsoleKey.RightArrow when poprzedni != "LEFT":
+                        movement = "RIGHT";
+                        break;
+                    case ConsoleKey.Escape:
+                        Environment.Exit(0);
+                        break;
+                }
             }
 
             if (movement == "UP")
@@ -211,6 +203,7 @@ class Program
                 hoofd.xPos++;
 
             //Hindernis treffen
+            bool zjadl = hoofd.xPos == obstacleXpos && hoofd.yPos == obstacleYpos;
 
             if (hoofd.xPos == obstacleXpos && hoofd.yPos == obstacleYpos)
 
@@ -228,9 +221,10 @@ class Program
 
             teljePositie.Insert(1, hoofd.yPos);
 
-            teljePositie.RemoveAt(teljePositie.Count - 1);
-
-            teljePositie.RemoveAt(teljePositie.Count - 1);
+            if (!zjadl)
+            {
+                teljePositie.RemoveRange(teljePositie.Count - 2, 2);
+            }
 
             //Kollision mit Wände oder mit sich selbst
 
@@ -256,11 +250,11 @@ class Program
 
             }
 
-            for (int i = 0; i < telje.Count(); i += 2)
+            for (int i = 2; i < teljePositie.Count(); i += 2)
 
             {
 
-                if (hoofd.xPos == telje[i] && hoofd.yPos == telje[i + 1])
+                if (hoofd.xPos == teljePositie[i] && hoofd.yPos == teljePositie[i + 1])
 
                 {
 
@@ -284,7 +278,7 @@ class Program
 
             }
 
-            Thread.Sleep(50);
+            Thread.Sleep(180);
 
         }
 
