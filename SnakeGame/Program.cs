@@ -158,38 +158,32 @@ class Program
 
 
 
-            ConsoleKeyInfo info = Console.ReadKey();
+
 
             //Game Logic
 
-            switch (info.Key)
+            string poprzedni = movement;
 
+            while (Console.KeyAvailable)
             {
-
-                case ConsoleKey.UpArrow:
-
-                    movement = "UP";
-
-                    break;
-
-                case ConsoleKey.DownArrow:
-
-                    movement = "DOWN";
-
-                    break;
-
-                case ConsoleKey.LeftArrow:
-
-                    movement = "LEFT";
-
-                    break;
-
-                case ConsoleKey.RightArrow:
-
-                    movement = "RIGHT";
-
-                    break;
-
+                switch (Console.ReadKey(true).Key)
+                {
+                    case ConsoleKey.UpArrow when poprzedni != "DOWN":
+                        movement = "UP";
+                        break;
+                    case ConsoleKey.DownArrow when poprzedni != "UP":
+                        movement = "DOWN";
+                        break;
+                    case ConsoleKey.LeftArrow when poprzedni != "RIGHT":
+                        movement = "LEFT";
+                        break;
+                    case ConsoleKey.RightArrow when poprzedni != "LEFT":
+                        movement = "RIGHT";
+                        break;
+                    case ConsoleKey.Escape:
+                        Environment.Exit(0);
+                        break;
+                }
             }
 
             if (movement == "UP")
@@ -284,7 +278,7 @@ class Program
 
             }
 
-            Thread.Sleep(50);
+            Thread.Sleep(180);
 
         }
 
